@@ -8,7 +8,11 @@ Each language folder is checked in two ways:
    example file the README names above that section must print exactly
    that text.
 
-Examples are run without keyboard input, so they must not wait for any.
+Examples are run without keyboard input. A program that needs input, a
+browser or anything else this script cannot provide can opt out by putting
+the text "check-examples: skip" in a comment within its first 20 lines.
+
+Files that Git ignores (compiled programs, for instance) are left alone.
 
 Usage:
     python3 scripts/check_examples.py            # check every folder
@@ -28,10 +32,15 @@ import tempfile
 from pathlib import Path
 
 EXAMPLES_DIR = Path(__file__).resolve().parent.parent / "examples"
-TIMEOUT_SECONDS = 300
+TIMEOUT_SECONDS = 120
+SKIP_MARKER = "check-examples: skip"
+PROGRAM = "program.exe" if os.name == "nt" else "program"
 
 # Files that sit next to the examples but are not programs.
-NOT_PROGRAMS = {".md", ".txt", ".json", ".toml", ".yml", ".yaml", ".lock"}
+NOT_PROGRAMS = {
+    ".md", ".txt", ".json", ".toml", ".yml", ".yaml", ".lock", ".csv", ".xml",
+    ".h", ".hpp", ".html", ".css", ".png", ".jpg", ".jpeg", ".gif", ".svg",
+}
 
 
 def dotnet_runs_single_files():
@@ -66,15 +75,15 @@ RUNNERS = {
     ".cpp": (
         "g++",
         lambda src, tmp: [
-            ["g++", "-std=c++17", "-Wall", "-o", os.path.join(tmp, "program"), src],
-            [os.path.join(tmp, "program")],
+            ["g++", "-std=c++17", "-Wall", "-o", os.path.join(tmp, PROGRAM), src],
+            [os.path.join(tmp, PROGRAM)],
         ],
     ),
     ".rs": (
         "rustc",
         lambda src, tmp: [
-            ["rustc", "-o", os.path.join(tmp, "program"), src],
-            [os.path.join(tmp, "program")],
+            ["rustc", "-o", os.path.join(tmp, PROGRAM), src],
+            [os.path.join(tmp, PROGRAM)],
         ],
     ),
     ".cs": (
@@ -103,6 +112,9 @@ class Report:
 
     def ok(self, path, message):
         print(f"  PASS  {path}: {message}")
+
+    def note(self, path, message):
+        print(f"  NOTE  {path}: {message}")
 
     def skip(self, path, message):
         self.warnings += 1
@@ -169,18 +181,25 @@ def normalise(text):
     return "\n".join(lines)
 
 
-def documented_output(readme, example_names):
-    """Find the README's expected output and the example it describes.
+def documented_output(text, example_names):
+    """Find a README's expected output and the example it describes.
 
     Returns (file_name, expected_text), or None when the README has no
-    "Expected Output" section. file_name is None when the README names no
-    example above that section.
+    "Expected Output" section with a code block in it. file_name is None when
+    the README names no example above that section.
     """
-    text = readme.read_text(encoding="utf-8")
-    heading = re.search(r"^#+[ \t]*Expected Output[ \t]*$", text, re.MULTILINE | re.IGNORECASE)
+    heading = re.search(
+        r"^#+[^\n]*\bExpected Output\b[^\n]*$", text, re.MULTILINE | re.IGNORECASE
+    )
     if not heading:
         return None
-    block = re.search(r"^```[^\n]*\n(.*?)^```[ \t]*$", text[heading.end():], re.MULTILINE | re.DOTALL)
+    # The code block has to belong to this section, not to a later one.
+    section = text[heading.end():]
+    next_heading = re.search(r"^#+ ", section, re.MULTILINE)
+    first_fence = re.search(r"^```", section, re.MULTILINE)
+    if not first_fence or (next_heading and next_heading.start() < first_fence.start()):
+        return None
+    block = re.search(r"^```[^\n]*\n(.*?)^```[ \t]*$", section, re.MULTILINE | re.DOTALL)
     if not block:
         return None
 
@@ -193,19 +212,64 @@ def documented_output(readme, example_names):
     return first_name, block.group(1)
 
 
-def check_folder(folder, strict, report):
-    print(f"\n{folder.name}/")
-    outputs = {}
-    examples = sorted(
+def ignored_by_git(folder):
+    """Return the names of files in a folder that Git ignores."""
+    try:
+        listed = subprocess.run(
+            ["git", "ls-files", "--others", "--ignored", "--exclude-standard", "-z", "--", "."],
+            cwd=folder,
+            capture_output=True,
+            check=True,
+            timeout=60,
+        ).stdout.decode("utf-8", "replace")
+    except (OSError, subprocess.SubprocessError):
+        return set()
+    return {name for name in listed.split("\0") if name and "/" not in name}
+
+
+def example_files(folder):
+    """Return the example programs in a folder, and the names of its subfolders."""
+    ignored = ignored_by_git(folder)
+    files = sorted(
         path
         for path in folder.iterdir()
         if path.is_file()
         and not path.name.startswith(".")
+        and path.name not in ignored
         and path.suffix.lower() not in NOT_PROGRAMS
     )
+    subfolders = sorted(
+        path.name
+        for path in folder.iterdir()
+        if path.is_dir() and not path.name.startswith(".") and path.name != "__pycache__"
+    )
+    return files, subfolders
+
+
+def opts_out(path):
+    try:
+        with open(path, encoding="utf-8", errors="replace") as source:
+            head = [source.readline() for _ in range(20)]
+    except OSError:
+        return False
+    return SKIP_MARKER in "".join(head).lower()
+
+
+def check_folder(folder, strict, report):
+    print(f"\n{folder.name}/")
+    outputs = {}
+    examples, subfolders = example_files(folder)
+    for name in subfolders:
+        report.note(
+            (folder / name).relative_to(EXAMPLES_DIR.parent).as_posix() + "/",
+            "not checked: only files directly inside a language folder are run",
+        )
 
     for path in examples:
         shown = path.relative_to(EXAMPLES_DIR.parent).as_posix()
+        if opts_out(path):
+            report.note(shown, f'not checked: the file asks to be skipped ("{SKIP_MARKER}")')
+            continue
         runner = RUNNERS.get(path.suffix.lower())
         if not runner:
             report.skip(
@@ -234,7 +298,9 @@ def check_folder(folder, strict, report):
     if not readme.is_file():
         return
     shown = readme.relative_to(EXAMPLES_DIR.parent).as_posix()
-    documented = documented_output(readme, [path.name for path in examples])
+    documented = documented_output(
+        readme.read_text(encoding="utf-8", errors="replace"), [path.name for path in examples]
+    )
     if documented is None:
         return
     name, expected = documented

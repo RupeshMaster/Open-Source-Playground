@@ -99,7 +99,7 @@ git checkout -b fix-readme-typo
   python3 scripts/check_examples.py   # builds and runs every example
   python3 scripts/check_links.py      # checks links in the documentation
   ```
-  Examples you don't have a compiler for are skipped on your machine. Examples are run without keyboard input, so they should not wait for any.
+  Examples you don't have a compiler for are skipped on your machine. Examples are run without keyboard input; if yours needs input (a guessing game, for instance) or a browser, put `check-examples: skip` in a comment near the top of the file.
 
 ### Step 6: Commit Your Changes
 ```bash
