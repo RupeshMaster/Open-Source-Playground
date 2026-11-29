@@ -2,6 +2,8 @@
 
 Thank you for your interest in contributing! This guide will help you make your first contribution to open source.
 
+By taking part, you agree to follow our [Code of Conduct](CODE_OF_CONDUCT.md).
+
 ## 📋 Table of Contents
 - [Getting Started](#getting-started)
 - [Types of Contributions](#types-of-contributions)
