@@ -1,0 +1,35 @@
+name: Report a problem
+description: Something is broken or wrong, such as an example that does not run, a dead link or a typo
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this! Small problems are welcome too: fixing one is a great first contribution.
+  - type: input
+    id: location
+    attributes:
+      label: Where is the problem?
+      description: The file name or a link to the page
+      placeholder: examples/python/hello-world.py
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What is wrong?
+      description: Describe what you see. Paste any error message exactly as it appears.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect instead?
+    validations:
+      required: false
+  - type: checkboxes
+    id: fix-it
+    attributes:
+      label: Would you like to fix it yourself?
+      options:
+        - label: Yes, I would like to open a pull request for this
