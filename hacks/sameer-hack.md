@@ -12,3 +12,4 @@ Save time:
 git config --global alias.st "status -sb"
 git config --global alias.co "checkout"
 git config --global alias.br "branch"
+```
