@@ -1,0 +1,28 @@
+name: Suggest a code example
+description: Propose a new program or a new programming language for the examples folder
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        You do not need to open an issue before adding a simple Hello World program; just send a pull request. Use this form to propose something bigger or to ask someone else to write it.
+  - type: input
+    id: language
+    attributes:
+      label: Programming language
+      placeholder: Kotlin
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should the example do?
+      description: For instance a simple calculator, a number guessing game or a short demo of one language feature
+    validations:
+      required: true
+  - type: checkboxes
+    id: write-it
+    attributes:
+      label: Would you like to write it yourself?
+      options:
+        - label: Yes, I would like to open a pull request for this

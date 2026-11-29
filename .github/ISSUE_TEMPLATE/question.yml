@@ -1,0 +1,21 @@
+name: Ask a question
+description: Get help with Git, GitHub or making your first contribution
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        No question is too basic here. Tell us what you are trying to do and where you got stuck.
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: Include the command you ran and the message you got, if there was one
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What have you tried so far?
+    validations:
+      required: false

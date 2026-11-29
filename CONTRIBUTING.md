@@ -2,13 +2,15 @@
 
 Thank you for your interest in contributing! This guide will help you make your first contribution to open source.
 
+By taking part, you agree to follow our [Code of Conduct](CODE_OF_CONDUCT.md).
+
 ## 📋 Table of Contents
-- [Getting Started](#getting-started)
-- [Types of Contributions](#types-of-contributions)
-- [Step-by-Step Guide](#step-by-step-guide)
-- [Code Guidelines](#code-guidelines)
-- [Pull Request Process](#pull-request-process)
-- [Getting Help](#getting-help)
+- [Getting Started](#-getting-started)
+- [Types of Contributions](#-types-of-contributions)
+- [Step-by-Step Guide](#-step-by-step-guide)
+- [Code Guidelines](#-code-guidelines)
+- [Pull Request Process](#-pull-request-process)
+- [Getting Help](#-getting-help)
 
 ## 🚀 Getting Started
 
@@ -74,12 +76,14 @@ git checkout -b fix-readme-typo
 2. Find the "Add your name above this line!" comment
 3. Add your information following this format:
 ```markdown
-### [Mahnoor Shuaib ](https://github.com/Mahnoor-shuaib)
-- **Fun Fact**: my code works after alot of errors !
-- **Favorite Programming Language**: java OOP
+### [Your Name](https://github.com/yourusername)
+- **Fun Fact**: Something interesting about you!
+- **Favorite Programming Language**: Your favorite language
 - **Location**: Your city/country (optional)
-- **First Contribution Date**: 2025-10-01
+- **First Contribution Date**: YYYY-MM-DD
 ```
+4. Replace every example value with your own, and delete any line you want to leave out
+5. Check your entry with `python3 scripts/check_contributors.py` (the same check runs on your pull request)
 
 #### Adding a Code Example
 1. Navigate to the appropriate language folder in `examples/`
@@ -94,6 +98,13 @@ git checkout -b fix-readme-typo
 - If you added code, make sure it runs without errors
 - Check that file formatting looks good
 - Verify links work in markdown files
+- Run the checks that run automatically on every pull request:
+  ```bash
+  python3 scripts/check_examples.py   # builds and runs every example
+  python3 scripts/check_links.py      # checks links in the documentation
+  python3 scripts/check_contributors.py   # checks the entries in CONTRIBUTORS.md
+  ```
+  Examples you don't have a compiler for are skipped on your machine. Examples are run without keyboard input; if yours needs input (a guessing game, for instance) or a browser, put `check-examples: skip` in a comment near the top of the file.
 
 ### Step 6: Commit Your Changes
 ```bash
@@ -183,9 +194,8 @@ print("Hello, World!")
 - Or ask for help to learn about `git commit --amend`
 
 ### Where to Ask for Help
-- **GitHub Issues**: Open an issue with the "help wanted" label
+- **GitHub Issues**: Open a [new issue](https://github.com/OpenHack-Community/Open-Source-Playground/issues/new/choose) and pick "Ask a question"
 - **Pull Request Comments**: Ask questions directly in your PR
-- **Community Discussions**: Use GitHub Discussions for general questions
 
 ## 🏆 Recognition
 
@@ -216,4 +226,3 @@ We're excited to see your contribution! Remember:
 - **Have fun**: Open source should be enjoyable!
 
 **Every expert was once a beginner. Welcome to the community!** 🌟
-Contibutor Gul Zaman Buriro

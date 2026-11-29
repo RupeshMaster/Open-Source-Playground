@@ -1,0 +1,66 @@
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Several examples print emoji.
+  LC_ALL: C.UTF-8
+
+jobs:
+  examples:
+    name: Run the examples
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # Python, Node.js, Java, Go, Rust, Ruby, Swift, Bash, gcc and g++ come with the runner.
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - name: Build and run every example
+        run: python3 scripts/check_examples.py --strict
+
+  links:
+    name: Check documentation links
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check links in the documentation
+        run: python3 scripts/check_links.py
+
+  scripts:
+    name: Test the check scripts
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Run the unit tests
+        run: python3 -m unittest discover -s scripts/tests
+
+  contributors:
+    name: Check the contributors list
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check the entries in CONTRIBUTORS.md
+        run: python3 scripts/check_contributors.py

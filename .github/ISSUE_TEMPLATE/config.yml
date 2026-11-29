@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Contribution guide
+    url: https://github.com/OpenHack-Community/Open-Source-Playground/blob/main/CONTRIBUTING.md
+    about: Step-by-step instructions for making your first pull request
+  - name: First Contributions tutorial
+    url: https://github.com/firstcontributions/first-contributions
+    about: A hands-on walkthrough of the fork, branch and pull request workflow
