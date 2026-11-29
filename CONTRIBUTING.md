@@ -3,12 +3,12 @@
 Thank you for your interest in contributing! This guide will help you make your first contribution to open source.
 
 ## 📋 Table of Contents
-- [Getting Started](#getting-started)
-- [Types of Contributions](#types-of-contributions)
-- [Step-by-Step Guide](#step-by-step-guide)
-- [Code Guidelines](#code-guidelines)
-- [Pull Request Process](#pull-request-process)
-- [Getting Help](#getting-help)
+- [Getting Started](#-getting-started)
+- [Types of Contributions](#-types-of-contributions)
+- [Step-by-Step Guide](#-step-by-step-guide)
+- [Code Guidelines](#-code-guidelines)
+- [Pull Request Process](#-pull-request-process)
+- [Getting Help](#-getting-help)
 
 ## 🚀 Getting Started
 
@@ -94,6 +94,12 @@ git checkout -b fix-readme-typo
 - If you added code, make sure it runs without errors
 - Check that file formatting looks good
 - Verify links work in markdown files
+- Run the checks that run automatically on every pull request:
+  ```bash
+  python3 scripts/check_examples.py   # builds and runs every example
+  python3 scripts/check_links.py      # checks links in the documentation
+  ```
+  Examples you don't have a compiler for are skipped on your machine. Examples are run without keyboard input; if yours needs input (a guessing game, for instance) or a browser, put `check-examples: skip` in a comment near the top of the file.
 
 ### Step 6: Commit Your Changes
 ```bash
