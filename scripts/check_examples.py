@@ -212,38 +212,55 @@ def documented_output(text, example_names):
     return first_name, block.group(1)
 
 
-def ignored_by_git(folder):
-    """Return the names of files in a folder that Git ignores."""
+def unignored_paths(folder):
+    """Return the paths inside a folder that Git does not ignore.
+
+    Paths are relative to the folder and use forward slashes. Returns None
+    when Git cannot tell (no Git, or the folder is not in a repository).
+    """
     try:
         listed = subprocess.run(
-            ["git", "ls-files", "--others", "--ignored", "--exclude-standard", "-z", "--", "."],
+            ["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z", "--", "."],
             cwd=folder,
             capture_output=True,
             check=True,
             timeout=60,
         ).stdout.decode("utf-8", "replace")
     except (OSError, subprocess.SubprocessError):
-        return set()
-    return {name for name in listed.split("\0") if name and "/" not in name}
+        return None
+    return [name for name in listed.split("\0") if name]
 
 
 def example_files(folder):
     """Return the example programs in a folder, and the names of its subfolders."""
-    ignored = ignored_by_git(folder)
+    paths = unignored_paths(folder)
+    if paths is None:
+        paths = [
+            path.relative_to(folder).as_posix()
+            for path in folder.rglob("*")
+            if path.is_file() and "__pycache__" not in path.parts
+        ]
     files = sorted(
-        path
-        for path in folder.iterdir()
-        if path.is_file()
-        and not path.name.startswith(".")
-        and path.name not in ignored
-        and path.suffix.lower() not in NOT_PROGRAMS
+        folder / name
+        for name in paths
+        if "/" not in name
+        and not name.startswith(".")
+        and (folder / name).is_file()
+        and Path(name).suffix.lower() not in NOT_PROGRAMS
     )
     subfolders = sorted(
-        path.name
-        for path in folder.iterdir()
-        if path.is_dir() and not path.name.startswith(".") and path.name != "__pycache__"
+        {name.split("/")[0] for name in paths if "/" in name and not name.startswith(".")}
     )
     return files, subfolders
+
+
+def find_folder(name):
+    """Accept both "python" and a path such as "examples/python/"."""
+    for candidate in (EXAMPLES_DIR / name, Path(name)):
+        folder = candidate.resolve()
+        if folder.is_dir() and folder.parent == EXAMPLES_DIR:
+            return folder
+    return None
 
 
 def opts_out(path):
@@ -335,8 +352,8 @@ def main():
     args = parser.parse_args()
 
     if args.folders:
-        folders = [EXAMPLES_DIR / name for name in args.folders]
-        missing = [folder.name for folder in folders if not folder.is_dir()]
+        folders = [find_folder(name) for name in args.folders]
+        missing = [name for name, folder in zip(args.folders, folders) if folder is None]
         if missing:
             parser.error(f"no such folder in examples/: {', '.join(missing)}")
     else:

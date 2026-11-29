@@ -174,6 +174,25 @@ class FolderCheck(unittest.TestCase):
         self.assertNotIn("program.out", output)
         self.assertNotIn("hello-world:", output)
 
+    def test_folders_ignored_by_git_are_not_mentioned(self):
+        try:
+            subprocess.run(["git", "init", "-q", str(self.root)], check=True, capture_output=True)
+        except (OSError, subprocess.CalledProcessError):
+            self.skipTest("git is not available")
+        (self.root / ".gitignore").write_text("node_modules/\n", encoding="utf-8")
+        self.write("node_modules/pkg/index.js", "throw new Error()\n")
+        self.write("project/main.py", "raise SystemExit(1)\n")
+        report, output = self.check()
+        self.assertEqual((report.errors, report.warnings), (0, 0), output)
+        self.assertNotIn("node_modules", output)
+        self.assertIn("examples/python/project/: not checked", output)
+
+    def test_folder_can_be_given_by_name_or_by_path(self):
+        self.assertEqual(check_examples.find_folder("python"), self.folder)
+        self.assertEqual(check_examples.find_folder(str(self.folder) + "/"), self.folder)
+        self.assertIsNone(check_examples.find_folder("cobol"))
+        self.assertIsNone(check_examples.find_folder(str(self.root)))
+
 
 if __name__ == "__main__":
     unittest.main()
