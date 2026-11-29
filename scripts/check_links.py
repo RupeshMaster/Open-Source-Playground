@@ -5,7 +5,8 @@ By default this checks the documentation the project maintains (the README
 files, CONTRIBUTING.md, CONTRIBUTORS.md and everything under examples/), not
 the notes contributors add for practice. For each file it checks that:
 
-- links to other files point at a file or folder that exists, and
+- links to other files point at a file or folder that exists, with the
+  same upper and lower case letters (GitHub is case-sensitive), and
 - links to a heading (`#some-heading`) match a heading in the target file,
   using the same anchor names GitHub generates.
 
@@ -31,6 +32,9 @@ FENCE = re.compile(r"^ {0,3}(```+|~~~+)")
 INLINE_CODE = re.compile(r"`[^`\n]*`")
 # [text](target) and ![alt](target); the target may be wrapped in <>.
 LINK = re.compile(r"!?\[(?:[^\[\]]|\[[^\[\]]*\])*\]\(\s*(<[^>\n]*>|[^)\s]*)(?:\s+\"[^\"]*\")?\s*\)")
+# [label]: target
+DEFINITION = re.compile(r"^ {0,3}\[[^\]\n]+\]:\s*(<[^>\n]*>|\S+)")
+HTML_ANCHOR = re.compile(r"""<[^>]*\b(?:id|name)\s*=\s*["']([^"']+)["']""", re.IGNORECASE)
 HEADING = re.compile(r"^ {0,3}#{1,6}[ \t]+(.*?)[ \t]*#*[ \t]*$")
 EXTERNAL = re.compile(r"^(?:[a-z][a-z0-9+.-]*:|//)", re.IGNORECASE)
 
@@ -74,6 +78,8 @@ def heading_anchors(path):
     anchors = set()
     seen = {}
     for _, line in lines_outside_code(path):
+        # Anchors written by hand: <a name="top"></a> or <h2 id="top">.
+        anchors.update(name.lower() for name in HTML_ANCHOR.findall(line))
         match = HEADING.match(line)
         if not match:
             continue
@@ -90,11 +96,57 @@ def heading_anchors(path):
     return anchors
 
 
+def link_targets(line):
+    """Return the targets of the links on a line, in order, without repeats."""
+    line = INLINE_CODE.sub("", line)
+    targets = []
+    definition = DEFINITION.match(line)
+    if definition:
+        targets.append(definition.group(1))
+    # Search again from just inside each match, so that an image used as the
+    # text of a link, [![alt](image.png)](page.md), is found as well.
+    position = 0
+    seen = set()
+    while True:
+        match = LINK.search(line, position)
+        if not match:
+            break
+        if match.end() not in seen:
+            seen.add(match.end())
+            targets.append(match.group(1))
+        position = match.start() + 1
+    return [target.strip("<>").strip() for target in targets]
+
+
+def spelled_differently(linked):
+    """Return the real name of the first part of a path that differs in case.
+
+    On Windows and macOS a link to readme.md opens README.md, but on GitHub
+    it is a broken link. Returns None when every part matches exactly.
+    """
+    try:
+        parts = Path(os.path.normpath(linked)).relative_to(ROOT).parts
+    except ValueError:
+        return None
+    folder = ROOT
+    for part in parts:
+        try:
+            names = os.listdir(folder)
+        except OSError:
+            return None
+        if part not in names:
+            for name in names:
+                if name.lower() == part.lower():
+                    return name
+            return None
+        folder = folder / part
+    return None
+
+
 def check_file(path, anchor_cache):
     problems = []
     for number, line in lines_outside_code(path):
-        for match in LINK.finditer(INLINE_CODE.sub("", line)):
-            target = match.group(1).strip("<>").strip()
+        for target in link_targets(line):
             if not target or EXTERNAL.match(target):
                 continue
             file_part, _, anchor = target.partition("#")
@@ -108,6 +160,16 @@ def check_file(path, anchor_cache):
                 linked = path
             if not linked.exists():
                 problems.append((number, f"link to '{target}': no such file or folder"))
+                continue
+            real_name = spelled_differently(linked)
+            if real_name:
+                problems.append(
+                    (
+                        number,
+                        f"link to '{target}': the name is spelled '{real_name}' "
+                        "(upper and lower case must match)",
+                    )
+                )
                 continue
 
             anchor = unquote(anchor).lower()
@@ -145,7 +207,10 @@ def main():
             print(f"{path}: no such file")
             total += 1
             continue
-        shown = Path(os.path.relpath(path, ROOT)).as_posix()
+        try:
+            shown = path.relative_to(ROOT).as_posix()
+        except ValueError:
+            shown = str(path)
         for number, message in check_file(path, anchor_cache):
             total += 1
             print(f"{shown}:{number}: {message}")
