@@ -3,12 +3,12 @@
 Thank you for your interest in contributing! This guide will help you make your first contribution to open source.
 
 ## 📋 Table of Contents
-- [Getting Started](#getting-started)
-- [Types of Contributions](#types-of-contributions)
-- [Step-by-Step Guide](#step-by-step-guide)
-- [Code Guidelines](#code-guidelines)
-- [Pull Request Process](#pull-request-process)
-- [Getting Help](#getting-help)
+- [Getting Started](#-getting-started)
+- [Types of Contributions](#-types-of-contributions)
+- [Step-by-Step Guide](#-step-by-step-guide)
+- [Code Guidelines](#-code-guidelines)
+- [Pull Request Process](#-pull-request-process)
+- [Getting Help](#-getting-help)
 
 ## 🚀 Getting Started
 
