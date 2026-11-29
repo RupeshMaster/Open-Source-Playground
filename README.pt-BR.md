@@ -22,10 +22,15 @@ Open Source Playground é um repositório amigável para iniciantes onde você p
 - Aprender comandos e fluxos de trabalho do Git sem medo de quebrar algo
 - Conectar-se com outros desenvolvedores iniciando sua jornada open source
 
-- Como Funciona
+## 🎃 Como o Hacktoberfest Funciona
+
 Durante o mês de outubro, os participantes são encorajados a enviar pelo menos quatro pull requests (PRs) para qualquer repositório público marcado com a etiqueta "Hacktoberfest". Essas contribuições podem ser desde correção de bugs e melhoria de documentação até adição de novos recursos ou até mesmo melhorias em design e acessibilidade do projeto.
 
 Uma vez que os participantes completam o desafio, eles são elegíveis para receber brindes de edição limitada do Hacktoberfest (como uma camiseta ou emblema digital) como um símbolo de agradecimento. Ao longo dos anos, o evento também tem enfatizado sustentabilidade—oferecendo aos participantes a escolha de plantar uma árvore ao invés de receber brindes físicos.
+
+O Hacktoberfest cresceu e se tornou um movimento global, com milhares de desenvolvedores de todas as origens participando. Não é apenas sobre código—é sobre comunidade, mentoria e tornar a tecnologia mais inclusiva e acessível.
+
+O Hacktoberfest não é apenas sobre escrever código—é sobre aprender, compartilhar e crescer com a comunidade global de desenvolvedores. Ele incorpora o espírito do open source: colaboração, transparência e inovação. Seja você um iniciante dando seus primeiros passos na programação ou um desenvolvedor experiente procurando retribuir, o Hacktoberfest é uma maneira divertida e gratificante de causar um impacto positivo na tecnologia.
 
 ## 🚀 Início Rápido
 
@@ -82,19 +87,31 @@ Aceitamos todos os tipos de contribuições! Aqui estão algumas ideias:
 
 ```
 Open-Source-Playground/
-├── README.md                 # Você está aqui!
+├── README.md                 # Esta página em inglês
+├── README.pt-BR.md           # Você está aqui!
 ├── CONTRIBUTORS.md           # Lista de contribuidores incríveis
 ├── CONTRIBUTING.md           # Diretrizes detalhadas de contribuição
-├── CODE_OF_CONDUCT.md       # Diretrizes da comunidade
+├── CODE_OF_CONDUCT.md        # Diretrizes da comunidade
+├── LICENSE                   # Licença MIT
 ├── examples/                 # Diretório de exemplos de código
-│   ├── python/              # Exemplos em Python
-│   ├── javascript/          # Exemplos em JavaScript
-│   ├── java/                # Exemplos em Java
-│   ├── cpp/                 # Exemplos em C++
-│   ├── go/                  # Exemplos em Go
-│   ├── rust/                # Exemplos em Rust
-│   └── ...                  # Mais linguagens são bem-vindas!
-└── .gitignore               # Arquivo Git ignore
+│   ├── python/               # Exemplos em Python
+│   ├── javascript/           # Exemplos em JavaScript
+│   ├── java/                 # Exemplos em Java
+│   ├── cpp/                  # Exemplos em C++
+│   ├── csharp/               # Exemplos em C#
+│   ├── go/                   # Exemplos em Go
+│   ├── ruby/                 # Exemplos em Ruby
+│   ├── rust/                 # Exemplos em Rust
+│   └── ...                   # Mais linguagens são bem-vindas!
+├── fun-facts/                # Fatos divertidos dos contribuidores
+├── hacks/                    # Truques úteis de tecnologia
+├── joke/                     # Piadas de programação
+├── learn-in-5-mins/          # Explicações curtas de um tópico
+├── programming-memes/        # Memes
+├── quote/                    # Citações favoritas
+├── share-your-first-code/    # O primeiro programa que você escreveu
+├── tips/                     # Dicas para desenvolvedores
+└── .gitignore                # Arquivo Git ignore
 ```
 
 ## 🌟 Por Que Contribuir Aqui?
@@ -113,6 +130,8 @@ Novo no Git e GitHub? Confira estes recursos:
 - [Fluxo do GitHub](https://guides.github.com/introduction/flow/)
 - [Como Contribuir para Open Source](https://opensource.guide/how-to-contribute/)
 - [Primeiras Contribuições](https://github.com/firstcontributions/first-contributions)
+- [Site Oficial do Hacktoberfest](https://hacktoberfest.com)
+- [Documentação do GitHub](https://docs.github.com)
 
 ## 🏆 Contribuidores
 
@@ -123,19 +142,6 @@ Um grande agradecimento a todos os nossos contribuidores! Veja a lista completa 
 Este projeto está licenciado sob a Licença MIT - consulte o arquivo [LICENSE](LICENSE) para detalhes.
 
 ## 💬 Perguntas?
-## Recursos 
-o [Site Oficial do Hacktoberfest](https://hacktoberfest.com) 
-o [Documentação do GitHub](https://docs.github.com) 
-
-Sinta-se à vontade para abrir uma issue se tiver alguma dúvida ou precisar de ajuda para começar. Estamos aqui para ajudar! 
-
----
-## Recursos  
-- [Site Oficial do Hacktoberfest](https://hacktoberfest.com)  
-- [Documentação do GitHub](https://docs.github.com) 
-
-
-
 
 Sinta-se à vontade para abrir uma issue se tiver alguma dúvida ou precisar de ajuda para começar. Estamos aqui para ajudar!
 
@@ -144,28 +150,13 @@ Sinta-se à vontade para abrir uma issue se tiver alguma dúvida ou precisar de 
 💻🤖📊☁️🔒⚡📱🌐🕹️
 
 ---
-🎉 **Boas Contribuições & Bem-vindo à Família Open Source!** 🚀  
+
+🎉 **Boas Contribuições & Bem-vindo à Família Open Source!** 🚀
 
 ✨ *Todo especialista já foi um iniciante – seu primeiro PR é o primeiro passo rumo à grandeza!* ✨
 
 🌟 Open source não é apenas código, é uma comunidade — continue compartilhando e brilhando! 🌟
 
+Bem-vindo ao mundo da contribuição.
+
 ✨ Continue contribuindo, e feliz Hacktoberfest! ✨
-
-
-
-
-*Lembre-se: Todo especialista já foi um iniciante. Sua primeira contribuição importa!*
-Este repositório faz parte do Hacktoberfest 2025 — contribuições são bem-vindas! 
-
-Bem-vindo ao mundo da Contribuição.
-
-Continue contribuindo, e feliz Hacktoberfest!
-
-## Recursos
-o [Site Oficial do Hacktoberfest](https://hacktoberfest.com) 
-o [Documentação do GitHub](https://docs.github.com) 
-
-
-Hacktoberfest não é apenas sobre escrever código—é sobre aprender, compartilhar e crescer com a comunidade global de desenvolvedores. Ele incorpora o espírito do open source: colaboração, transparência e inovação. Seja você um iniciante dando seus primeiros passos na programação ou um desenvolvedor experiente procurando retribuir, o Hacktoberfest é uma maneira divertida e gratificante de causar um impacto positivo na tecnologia.
-
