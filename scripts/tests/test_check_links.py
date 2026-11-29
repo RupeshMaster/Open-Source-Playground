@@ -101,6 +101,19 @@ class HeadingAnchors(LinkCheckerTest):
         )
         self.assertEqual(self.problems(text), [])
 
+    def test_anchor_names_match_what_github_generates(self):
+        # Taken from pages rendered by GitHub.
+        for heading, anchor in [
+            ("🚀 Getting Started", "-getting-started"),
+            ("⚙️ How to Use", "\ufe0f-how-to-use"),
+            ("1️⃣ The Infinite Loop of Hope", "1\ufe0f\u20e3-the-infinite-loop-of-hope"),
+            ("3️⃣ The Magic Fix — (aka Restart)", "3\ufe0f\u20e3-the-magic-fix--aka-restart"),
+            ('8️⃣ The "It Works on My Machine" Defense', "8\ufe0f\u20e3-the-it-works-on-my-machine-defense"),
+            ("🔟 The Interview Loop", "-the-interview-loop"),
+            ("Hilarious Computer Science & Engineering Memes", "hilarious-computer-science--engineering-memes"),
+        ]:
+            self.assertEqual(check_links.anchor_name(heading), anchor, heading)
+
     def test_emoji_heading_needs_the_leading_hyphen(self):
         self.assertEqual(
             self.problems("## 🚀 Getting Started\n\n[start](#getting-started)\n"),

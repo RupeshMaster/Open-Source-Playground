@@ -22,6 +22,7 @@ import os
 import re
 import subprocess
 import sys
+import unicodedata
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -73,6 +74,22 @@ def lines_outside_code(path):
             fence = None
 
 
+def anchor_name(heading):
+    """Return the anchor GitHub generates for the text of a heading.
+
+    GitHub lowercases the text, keeps letters, digits, combining marks,
+    underscores, hyphens and spaces, and then turns each space into a hyphen.
+    Emoji are dropped, but the invisible marks that follow some of them (as in
+    "⚙️" or "1️⃣") stay, which is why such anchors start with a hyphen or mark.
+    """
+    kept = []
+    for character in heading.lower():
+        category = unicodedata.category(character)
+        if character in "- \u200c\u200d" or category[0] in "LM" or category in ("Nd", "Nl", "Pc"):
+            kept.append(character)
+    return "".join(kept).replace(" ", "-")
+
+
 def heading_anchors(path):
     """Return the anchors GitHub generates for the headings of a file."""
     anchors = set()
@@ -87,9 +104,7 @@ def heading_anchors(path):
         text = re.sub(r"!?\[((?:[^\[\]]|\[[^\[\]]*\])*)\]\([^)]*\)", r"\1", text)  # links
         text = re.sub(r"<[^>]+>", "", text)  # inline HTML
         text = re.sub(r"[`*]", "", text)
-        # GitHub lowercases, drops everything except letters, digits, spaces,
-        # hyphens and underscores (so emoji vanish), then turns spaces into hyphens.
-        slug = re.sub(r"[^\w\- ]", "", text.lower()).replace(" ", "-")
+        slug = anchor_name(text)
         count = seen.get(slug, 0)
         seen[slug] = count + 1
         anchors.add(slug if count == 0 else f"{slug}-{count}")
