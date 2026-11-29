@@ -6,11 +6,9 @@
 ---
 
 ## 📚 Table of Contents
-1. [Intro](#intro)  
-2. [How to Use](#how-to-use)  
-3. [The 10 Memes](#the-10-memes)  
-4. [Contribute](#contribute)  
-5. [License](#license)
+1. [Intro](#-intro)  
+2. [How to Use](#️-how-to-use)  
+3. [The 10 Memes](#-the-10-memes)
 
 ---
 
