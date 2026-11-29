@@ -191,9 +191,8 @@ print("Hello, World!")
 - Or ask for help to learn about `git commit --amend`
 
 ### Where to Ask for Help
-- **GitHub Issues**: Open an issue with the "help wanted" label
+- **GitHub Issues**: Open a [new issue](https://github.com/OpenHack-Community/Open-Source-Playground/issues/new/choose) and pick "Ask a question"
 - **Pull Request Comments**: Ask questions directly in your PR
-- **Community Discussions**: Use GitHub Discussions for general questions
 
 ## 🏆 Recognition
 
