@@ -31,7 +31,7 @@ To keep a list of open tabs:
 
 ## 7. Fast file search across project
 - ripgrep (rg): `rg "search_term" --hidden` — super fast search in code repositories.
-- On Windows, use `PowerShell`: `Select-String -Path * -Pattern "search_term" -Recurse`
+- On Windows, use `PowerShell`: `Get-ChildItem -Recurse -File | Select-String -Pattern "search_term"`
 
 ## 8. Inline code notes (TODOs)
 Add TODOs with consistent tags and search them:
