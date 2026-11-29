@@ -13,3 +13,4 @@ git init          # Initialize a new Git repository
 git add .         # Stage all changes
 git commit -m "Message"  # Commit changes
 git push          # Push changes to remote repository
+```

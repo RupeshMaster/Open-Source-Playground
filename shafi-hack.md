@@ -27,11 +27,11 @@ It’ll return a perfectly formatted JSON you can paste anywhere!
 ## Tech Hack  
 Use [carbon.now.sh](https://carbon.now.sh) to turn your code snippets into beautiful, shareable images for social media or portfolios.
 
-🔹 6. Auto-Run Your App on Save in VS Code
+🔹 6. Save and Run Your Code with One Shortcut in VS Code
 ## Tech Hack  
 Install the “Code Runner” extension → add this setting:  
-`"code-runner.runOnSave": true`  
-Now your code runs automatically every time you hit Ctrl+S!
+`"code-runner.saveFileBeforeRun": true`  
+Now `Ctrl + Alt + N` saves the file and runs it in one step!
 
 🔹 7. Find Large Files in Your Project Quickly
 ## Tech Hack  

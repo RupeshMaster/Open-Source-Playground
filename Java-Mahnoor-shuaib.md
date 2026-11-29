@@ -1,3 +1,4 @@
+```java
 // Parent class
 class Person {
     String name;
@@ -33,11 +34,12 @@ public class Main {
         s1.showStudentInfo();
     }
 }
+```
 
+**Explanation:**
 
-Explanation:
-Person (Parent class) → Has name, age and method display().
-Student (Child class) → Inherits Person, so it gets name, age, and display() automatically. It also adds its own variable university.
-In main(), we made a Student object and gave values.
-s1.showStudentInfo() prints student details using both parent & child class methods.
-This shows Inheritance (reusing parent class features in child class).
+- Person (Parent class) → Has name, age and method display().
+- Student (Child class) → Inherits Person, so it gets name, age, and display() automatically. It also adds its own variable university.
+- In main(), we made a Student object and gave values.
+- s1.showStudentInfo() prints student details using both parent & child class methods.
+- This shows Inheritance (reusing parent class features in child class).
