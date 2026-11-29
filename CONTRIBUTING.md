@@ -82,6 +82,8 @@ git checkout -b fix-readme-typo
 - **Location**: Your city/country (optional)
 - **First Contribution Date**: YYYY-MM-DD
 ```
+4. Replace every example value with your own, and delete any line you want to leave out
+5. Check your entry with `python3 scripts/check_contributors.py` (the same check runs on your pull request)
 
 #### Adding a Code Example
 1. Navigate to the appropriate language folder in `examples/`
@@ -100,6 +102,7 @@ git checkout -b fix-readme-typo
   ```bash
   python3 scripts/check_examples.py   # builds and runs every example
   python3 scripts/check_links.py      # checks links in the documentation
+  python3 scripts/check_contributors.py   # checks the entries in CONTRIBUTORS.md
   ```
   Examples you don't have a compiler for are skipped on your machine. Examples are run without keyboard input; if yours needs input (a guessing game, for instance) or a browser, put `check-examples: skip` in a comment near the top of the file.
 
