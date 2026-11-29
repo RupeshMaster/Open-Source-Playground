@@ -25,7 +25,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      # Python, Node.js, Java, Go, Rust, Ruby and g++ come with the runner.
+      # Python, Node.js, Java, Go, Rust, Ruby, Swift, Bash, gcc and g++ come with the runner.
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 10.0.x

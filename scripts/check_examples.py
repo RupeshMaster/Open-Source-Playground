@@ -62,6 +62,20 @@ def dotnet_runs_single_files():
         return False
 
 
+def node_runs_typescript():
+    """Node.js runs .ts files directly from version 22.18."""
+    if not shutil.which("node"):
+        return False
+    try:
+        version = subprocess.run(
+            ["node", "--version"], capture_output=True, text=True, timeout=60
+        ).stdout
+        major, minor = (int(part) for part in version.lstrip("v").split(".")[:2])
+        return (major, minor) >= (22, 18)
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return False
+
+
 # For each extension: the tool it needs, and a function that returns the
 # commands to run. `src` is the file name (commands run inside its folder) and
 # `tmp` is a scratch folder for build output. Only the output of the last
@@ -69,6 +83,8 @@ def dotnet_runs_single_files():
 RUNNERS = {
     ".py": ("python3", lambda src, tmp: [[sys.executable, src]]),
     ".js": ("node", lambda src, tmp: [["node", src]]),
+    ".ts": ("node-typescript", lambda src, tmp: [["node", src]]),
+    ".sh": ("bash", lambda src, tmp: [["bash", src]]),
     ".rb": ("ruby", lambda src, tmp: [["ruby", src]]),
     ".go": ("go", lambda src, tmp: [["go", "run", src]]),
     ".java": (
@@ -76,6 +92,13 @@ RUNNERS = {
         lambda src, tmp: [
             ["javac", "-d", tmp, src],
             ["java", "-cp", tmp, Path(src).stem],
+        ],
+    ),
+    ".c": (
+        "gcc",
+        lambda src, tmp: [
+            ["gcc", "-std=c11", "-Wall", "-o", os.path.join(tmp, PROGRAM), src],
+            [os.path.join(tmp, PROGRAM)],
         ],
     ),
     ".cpp": (
@@ -92,6 +115,13 @@ RUNNERS = {
             [os.path.join(tmp, PROGRAM)],
         ],
     ),
+    ".swift": (
+        "swiftc",
+        lambda src, tmp: [
+            ["swiftc", "-o", os.path.join(tmp, PROGRAM), src],
+            [os.path.join(tmp, PROGRAM)],
+        ],
+    ),
     ".cs": (
         "dotnet",
         lambda src, tmp: [
@@ -101,8 +131,8 @@ RUNNERS = {
     ),
 }
 
-TOOL_CHECKS = {"dotnet": dotnet_runs_single_files}
-TOOL_HINTS = {"dotnet": ".NET SDK 10 or later"}
+TOOL_CHECKS = {"dotnet": dotnet_runs_single_files, "node-typescript": node_runs_typescript}
+TOOL_HINTS = {"dotnet": ".NET SDK 10 or later", "node-typescript": "Node.js 22.18 or later"}
 
 
 class Report:
