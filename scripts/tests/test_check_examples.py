@@ -131,6 +131,13 @@ class FolderCheck(unittest.TestCase):
         self.write("ask.py", 'name = input("Name: ")\n')
         report, output = self.check()
         self.assertEqual(report.errors, 1, output)
+        self.assertIn('add a comment with the text "check-examples: skip"', output)
+
+    def test_ordinary_failure_does_not_suggest_opting_out(self):
+        self.write("broken.py", "raise ValueError('boom')\n")
+        report, output = self.check()
+        self.assertEqual(report.errors, 1, output)
+        self.assertNotIn("check-examples: skip", output)
 
     def test_example_can_opt_out(self):
         self.write("ask.py", '# Guessing game\n# check-examples: skip (needs keyboard input)\nname = input("Name: ")\n')

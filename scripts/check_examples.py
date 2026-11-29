@@ -35,6 +35,12 @@ EXAMPLES_DIR = Path(__file__).resolve().parent.parent / "examples"
 TIMEOUT_SECONDS = 120
 SKIP_MARKER = "check-examples: skip"
 PROGRAM = "program.exe" if os.name == "nt" else "program"
+OPT_OUT_HINT = (
+    "Examples are run without keyboard input. If this one needs input, add a "
+    f'comment with the text "{SKIP_MARKER}" near the top of the file.'
+)
+# What programs in various languages print when they read past the end of input.
+END_OF_INPUT_SIGNS = ("EOFError", "EOF when reading", "NoSuchElementException", "unexpected EOF")
 
 # Files that sit next to the examples but are not programs.
 NOT_PROGRAMS = {
@@ -159,17 +165,16 @@ def run_example(folder, steps):
             )
         except subprocess.TimeoutExpired:
             return False, (
-                f"`{shown}` did not finish in {TIMEOUT_SECONDS} "
-                "seconds (examples must not wait for keyboard input)"
+                f"`{shown}` did not finish in {TIMEOUT_SECONDS} seconds.\n{OPT_OUT_HINT}"
             )
         except OSError as error:
             return False, f"could not start `{command[0]}`: {error}"
         if result.returncode != 0:
             details = (result.stderr + result.stdout).decode("utf-8", "replace").strip()
-            return False, (
-                f"`{shown}` failed with exit code "
-                f"{result.returncode}\n{details}"
-            )
+            message = f"`{shown}` failed with exit code {result.returncode}\n{details}"
+            if command is steps[-1] and any(sign in details for sign in END_OF_INPUT_SIGNS):
+                message += f"\n{OPT_OUT_HINT}"
+            return False, message
     return True, result.stdout.decode("utf-8", "replace")
 
 
